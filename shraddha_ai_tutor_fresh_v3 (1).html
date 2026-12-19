@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="kshira">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Kshira Sagara Royal Sanctuary — Shraddha Shrestha | Autonomous AI Tutor v3</title>
+  <style>
+    :root {
+      --bg-abyss: #030917;
+      --bg-midnight: #07142b;
+      --bg-sapphire: #0d2347;
+      --surface-glass: rgba(11, 25, 50, 0.72);
+      --surface-glass-strong: rgba(16, 35, 68, 0.88);
+      --surface-inset: rgba(5, 13, 29, 0.72);
+      --champagne: #ebd39f;
+      --gold-royal: #d4af37;
+      --celestial: #7dd3fc;
+      --celestial-deep: #38bdf8;
+      --emerald-soft: #6ee7b7;
+      --rose-soft: #fda4af;
+      --pearl: #f8fafc;
+      --border-hairline: rgba(226, 232, 240, 0.16);
+      --border-gold: rgba(235, 211, 159, 0.46);
+      --border-celestial: rgba(125, 211, 252, 0.40);
+      --text-primary: #f8fafc;
+      --text-secondary: rgba(226, 236, 248, 0.86);
+      --text-muted: rgba(186, 204, 226, 0.72);
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    html[data-theme="amoled"] {
+      --bg-abyss: #000000;
+      --bg-midnight: #000000;
+      --bg-sapphire: #050508;
+      --surface-glass: rgba(10, 10, 14, 0.96);
+      --surface-glass-strong: rgba(15, 15, 20, 0.98);
+      --surface-inset: #040406;
+      --champagne: #ffd97d;
+      --celestial: #38bdf8;
+      --border-hairline: rgba(255, 255, 255, 0.22);
+      --border-gold: rgba(255, 217, 125, 0.55);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(244, 248, 255, 0.94);
+      --text-muted: rgba(203, 213, 225, 0.78);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 100%, rgba(56, 189, 248, 0.20), transparent 70%),
+        radial-gradient(ellipse 70% 45% at 15% 10%, rgba(212, 175, 55, 0.14), transparent 65%),
+        linear-gradient(160deg, var(--bg-abyss) 0%, var(--bg-midnight) 52%, var(--bg-sapphire) 100%);
+      background-attachment: fixed;
+      line-height: 1.5;
+    }
+
+    html[data-theme="amoled"] body {
+      background: #000000;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--surface-glass-strong);
+      border-bottom: 1px solid var(--border-hairline);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      color: var(--champagne);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-glass);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-gold);
+      background: var(--surface-glass-strong);
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(56, 189, 248, 0.22));
+      border-color: var(--border-gold);
+      color: var(--champagne);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.42), rgba(56, 189, 248, 0.32));
+    }
+
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+
+    .hero {
+      max-width: 1240px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-banner {
+      padding: 24px 28px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-glass);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 700;
+      color: var(--pearl);
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 780px;
+      font-size: 0.95rem;
+    }
+
+    .layout {
+      max-width: 1240px;
+      margin: 18px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .sidebar {
+      background: var(--surface-glass);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      position: sticky;
+      top: 72px;
+    }
+
+    .sidebar-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin: 4px 8px 10px;
+      font-weight: 700;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--pearl);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(56, 189, 248, 0.16));
+      border-color: var(--border-gold);
+      color: var(--champagne);
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface-glass);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .panel.active { display: block; }
+
+    .panel h2 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--champagne);
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--pearl);
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* AI Tutor */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chat-box {
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      min-height: 260px;
+      max-height: 400px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      padding: 10px 14px;
+      border-radius: 12px;
+      max-width: 90%;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid var(--border-celestial);
+    }
+
+    .msg.ai {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .msg-meta {
+      font-size: 0.72rem;
+      color: var(--champagne);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .input-field, .select-field {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-inset);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    .input-field:focus, .select-field:focus {
+      outline: none;
+      border-color: var(--border-celestial);
+    }
+
+    .voice-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Quiz */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: flex-end;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 180px;
+    }
+
+    .control-group label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .quiz-stage {
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .quiz-q {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 10px 0 14px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .opt-btn:hover:not(:disabled) { border-color: var(--border-celestial); }
+    .opt-btn.correct { border-color: var(--emerald-soft); background: rgba(110, 231, 183, 0.16); color: var(--emerald-soft); }
+    .opt-btn.wrong { border-color: var(--rose-soft); background: rgba(253, 164, 175, 0.16); color: var(--rose-soft); }
+
+    .feedback-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 12px;
+    }
+
+    /* Study Terminal */
+    .timer-display {
+      font-family: "Courier New", monospace;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      font-weight: 700;
+      color: var(--champagne);
+      text-align: center;
+      margin: 14px 0;
+      letter-spacing: 0.06em;
+    }
+
+    .shloka-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-inset);
+      border: 1px solid var(--border-gold);
+    }
+
+    .shloka-sa {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--champagne);
+      margin-bottom: 6px;
+    }
+
+    /* Progress Tracker */
+    .progress-item {
+      margin-bottom: 14px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--celestial-deep), var(--champagne));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--champagne);
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-pill">
+      <span class="brand-badge">Sovereign Sanctuary</span>
+      <span>Shraddha Shrestha • Autonomous Tutor Edition v3</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm" id="btnToggleTheme">Switch to AMOLED</button>
+      <button type="button" class="btn btn-sm btn-primary" id="btnQuickQuiz">Quick Quiz</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-banner">
+      <div class="hero-eyebrow">The Kshira Sagara Royal Sanctuary • Edition v2026.12</div>
+      <h1>Happy Birthday, Shraddha Shrestha</h1>
+      <p>Autonomous AI Tutor with no API key required, BHM Daily Question Papers, interactive scored MCQs, Voice Study Assistant, and Devotional Study Terminal.</p>
+    </div>
+  </section>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">Sanctuary Modules</div>
+      <button type="button" class="nav-btn active" data-tab="overview">Overview <span>›</span></button>
+      <button type="button" class="nav-btn" data-tab="tutor">AI Tutor &amp; Intel <span>›</span></button>
+      <button type="button" class="nav-btn" data-tab="quiz">Daily BHM Papers <span>›</span></button>
+      <button type="button" class="nav-btn" data-tab="terminal">Study Terminal <span>›</span></button>
+      <button type="button" class="nav-btn" data-tab="progress">Progress Tracker <span>›</span></button>
+    </aside>
+
+    <section class="content">
+      <!-- OVERVIEW -->
+      <div class="panel active" id="panel-overview">
+        <h2>Sanctuary Overview</h2>
+        <p class="panel-sub">Select any module below to begin studying, taking practice exams, or tracking BHM syllabus progress.</p>
+        <div class="cards-grid">
+          <div class="card">
+            <div>
+              <h3>Autonomous AI Tutor</h3>
+              <p>Answers hospitality, BHM syllabus, and Bhagavad Gita questions using an offline knowledge base plus autonomous Wikipedia web retrieval—no API key required.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-jump="tutor">Open AI Tutor →</button>
+          </div>
+          <div class="card">
+            <div>
+              <h3>BHM Daily Papers &amp; Exams</h3>
+              <p>Chapter-wise Front Office, F&amp;B Service, Food Production, Housekeeping, and Revenue Management question papers and scored MCQs.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-jump="quiz">Open Exam Studio →</button>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Syllabus Progress Tracker</h3>
+              <p>Track completion across all five core BHM hospitality management modules, quiz scores, and logged study sessions in real time.</p>
+            </div>
+            <button type="button" class="btn" data-jump="progress">View Progress →</button>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Devotional Study Terminal</h3>
+              <p>Focused Pomodoro timer (25m / 50m / 15m) paired with rotating Bhagavad Gita shlokas and session logging.</p>
+            </div>
+            <button type="button" class="btn" data-jump="terminal">Launch Terminal →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI TUTOR -->
+      <div class="panel" id="panel-tutor">
+        <h2>Autonomous AI Tutor &amp; Intel</h2>
+        <p class="panel-sub">Checks the built-in BHM &amp; Bhagavad Gita knowledge base first, then automatically retrieves live Wikipedia summaries when needed.</p>
+        <div class="chip-row">
+          <button type="button" class="btn btn-sm" data-prompt="Explain RevPAR and ADR in Revenue Management">RevPAR &amp; ADR</button>
+          <button type="button" class="btn btn-sm" data-prompt="What are the stages of the Guest Cycle in Front Office?">Guest Cycle</button>
+          <button type="button" class="btn btn-sm" data-prompt="Explain HACCP in Food Production">HACCP</button>
+          <button type="button" class="btn btn-sm" data-prompt="What does Bhagavad Gita 2.47 teach about Nishkama Karma?">Gita 2.47</button>
+          <button type="button" class="btn btn-sm" data-prompt="Sustainable luxury hospitality">Wikipedia: Sustainability</button>
+        </div>
+        <div class="chat-box" id="chatBox"></div>
+        <div class="input-row">
+          <input type="text" class="input-field" id="tutorInput" placeholder="Ask a BHM syllabus, hospitality, Gita, or general topic question..." />
+          <button type="button" class="btn btn-primary" id="btnAskTutor">Ask Tutor</button>
+          <button type="button" class="btn" id="btnClearChat">Clear</button>
+        </div>
+        <div class="voice-row">
+          <button type="button" class="btn btn-sm" id="btnVoiceAsk">Speak Question</button>
+          <button type="button" class="btn btn-sm" id="btnReadLast">Read Last Answer</button>
+          <button type="button" class="btn btn-sm" id="btnStopAudio">Stop Audio</button>
+          <label><input type="checkbox" id="chkAutoSpeak" /> Auto-speak answers</label>
+          <span id="voiceStatus">Voice ready</span>
+        </div>
+      </div>
+
+      <!-- QUIZ MODE -->
+      <div class="panel" id="panel-quiz">
+        <h2>BHM Daily Papers &amp; Exam Studio</h2>
+        <p class="panel-sub">Choose a module and question count, then complete the scored MCQ session to update your syllabus tracker.</p>
+        <div class="quiz-controls">
+          <div class="control-group">
+            <label for="quizSubject">Subject Module</label>
+            <select id="quizSubject" class="select-field">
+              <option value="ALL">All Modules (Mixed)</option>
+              <option value="Front Office">Front Office</option>
+              <option value="F&amp;B Service">F&amp;B Service</option>
+              <option value="Food Production">Food Production</option>
+              <option value="Housekeeping">Housekeeping</option>
+              <option value="Revenue Management">Revenue Management</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="quizCount">Questions</label>
+            <select id="quizCount" class="select-field">
+              <option value="3">3 Questions (Quick)</option>
+              <option value="5" selected>5 Questions (Standard)</option>
+              <option value="10">10 Questions (Full Paper)</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnStartQuiz">Start Practice Quiz</button>
+        </div>
+        <div class="quiz-stage" id="quizStage">
+          <p style="color: var(--text-secondary);">Press <strong>Start Practice Quiz</strong> to generate your paper.</p>
+        </div>
+      </div>
+
+      <!-- STUDY TERMINAL -->
+      <div class="panel" id="panel-terminal">
+        <h2>Devotional Study Terminal</h2>
+        <p class="panel-sub">Run focused study sprints and log completed minutes directly to your Progress Tracker.</p>
+        <div class="chip-row">
+          <button type="button" class="btn btn-sm" data-minutes="25">25m Focus</button>
+          <button type="button" class="btn btn-sm" data-minutes="50">50m Deep Study</button>
+          <button type="button" class="btn btn-sm" data-minutes="15">15m Revision</button>
+        </div>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="chip-row" style="justify-content: center;">
+          <button type="button" class="btn btn-primary" id="btnTimerStart">Start</button>
+          <button type="button" class="btn" id="btnTimerPause">Pause</button>
+          <button type="button" class="btn" id="btnTimerReset">Reset</button>
+          <button type="button" class="btn" id="btnTimerLog">Log Complete</button>
+        </div>
+        <div id="timerStatus" style="text-align: center; font-size: 0.84rem; color: var(--text-muted); margin-top: 8px;">Ready</div>
+
+        <div class="shloka-box">
+          <div class="shloka-sa" id="shlokaSa"></div>
+          <div id="shlokaMeaning" style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 10px;"></div>
+          <button type="button" class="btn btn-sm" id="btnNextShloka">Next Shloka</button>
+        </div>
+      </div>
+
+      <!-- PROGRESS TRACKER -->
+      <div class="panel" id="panel-progress">
+        <h2>Syllabus Progress Tracker</h2>
+        <p class="panel-sub">Live analytics across all five core BHM hospitality management modules (saved locally in your browser).</p>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-val" id="statQuizzes">0</div><div class="stat-lbl">Quizzes Taken</div></div>
+          <div class="stat-card"><div class="stat-val" id="statAvg">0%</div><div class="stat-lbl">Avg Score</div></div>
+          <div class="stat-card"><div class="stat-val" id="statMinutes">0</div><div class="stat-lbl">Study Minutes</div></div>
+        </div>
+        <div id="progressList"></div>
+        <button type="button" class="btn btn-sm" id="btnResetProgress" style="margin-top: 8px;">Reset Local Progress</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2026 Shraddha Shrestha • The Kshira Sagara Royal Sanctuary • Offline KB + Autonomous Wikipedia Retrieval
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const MODULES = [
+        "Front Office",
+        "F&B Service",
+        "Food Production",
+        "Housekeeping",
+        "Revenue Management"
+      ];
+
+      const OFFLINE_KB = [
+        {
+          keywords: ["guest cycle", "front office", "check-in", "check out", "departure"],
+          title: "Front Office — Guest Cycle",
+          body: "The four stages of the hotel guest cycle are: (1) Pre-Arrival (reservation, rate quote, profile creation), (2) Arrival (registration, room assignment, key issuance, bell service), (3) Occupancy (guest services, housekeeping, folio posting, night audit), and (4) Departure (settlement, check-out, guest history update, feedback)."
+        },
+        {
+          keywords: ["revpar", "adr", "occupancy", "revenue management", "yield"],
+          title: "Revenue Management — RevPAR & ADR",
+          body: "ADR (Average Daily Rate) = Total Room Revenue ÷ Number of Rooms Sold.\nOccupancy % = (Rooms Sold ÷ Total Available Rooms) × 100.\nRevPAR (Revenue Per Available Room) = Total Room Revenue ÷ Total Available Rooms (or ADR × Occupancy %). RevPAR combines both pricing and occupancy performance."
+        },
+        {
+          keywords: ["haccp", "food safety", "danger zone", "contamination", "food production"],
+          title: "Food Production — HACCP & Safety",
+          body: "HACCP (Hazard Analysis and Critical Control Points) prevents biological, chemical, and physical hazards in food preparation. Its 7 principles include hazard analysis, identifying Critical Control Points (CCPs), setting critical limits, monitoring, corrective actions, verification, and record-keeping. The temperature danger zone for bacterial growth is typically 5°C to 60°C (41°F to 140°F)."
+        },
+        {
+          keywords: ["mise en place", "f&b", "service", "french service", "silver service", "guéridon"],
+          title: "F&B Service — Classic Styles & Mise en Place",
+          body: "Mise en place means 'everything in its place' before service begins. Key service styles include: American (plate) service (pre-plated in kitchen), English/Silver service (platter to plate by waiter from the left), French/Guéridon service (tableside preparation/flambé on a trolley), and Russian service (whole dish presented and carved tableside)."
+        },
+        {
+          keywords: ["housekeeping", "turn down", "turndown", "linen", "par stock", "floor"],
+          title: "Housekeeping — Par Stock & Operations",
+          body: "Par stock is the standard quantity of linen, uniforms, or guest supplies required to keep operations running smoothly. Hotels commonly maintain 3 to 4 pars of linen (on beds, in laundry, in linen room, and in transit/reserve). Turndown service prepares the room for evening comfort with dimmed lighting, drawn curtains, and refreshed amenities."
+        },
+        {
+          keywords: ["gita", "2.47", "nishkama", "karma", "krishna", "shloka"],
+          title: "Bhagavad Gita 2.47 — Nishkama Karma",
+          body: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nKarmanye vadhikaraste ma phaleshu kadachana — You have a right to perform your prescribed study and duty, but not to the fruits of action. Focus fully on disciplined effort today without anxiety over outcomes."
+        }
+      ];
+
+      const QUIZ_BANK = [
+        { subject: "Front Office", q: "Which stage of the Guest Cycle includes room assignment and key issuance?", opts: ["Pre-Arrival", "Arrival", "Occupancy", "Departure"], ans: 1, exp: "Registration, room assignment, and key issuance happen during the Arrival stage." },
+        { subject: "Front Office", q: "What is the daily process of reconciling guest folios and room charges called?", opts: ["Yield Audit", "Night Audit", "Turnover Check", "Par Control"], ans: 1, exp: "Night Audit verifies daily financial transactions and closes the hotel business day." },
+        { subject: "F&B Service", q: "In Silver Service, food is typically served from which side of the guest?", opts: ["Right side", "Left side", "Behind the chair", "Opposite side"], ans: 1, exp: "Silver (English) service serves food from the guest's left and clears/serves beverages from the right." },
+        { subject: "F&B Service", q: "What does the culinary term 'Mise en place' mean?", opts: ["Cooked to order", "Everything in its place", "Tableside flambé", "Cold appetizer"], ans: 1, exp: "Mise en place refers to organizing ingredients, tools, and stations prior to service." },
+        { subject: "Food Production", q: "What does the acronym HACCP stand for?", opts: ["Hotel Accounting & Cost Control Program", "Hazard Analysis and Critical Control Points", "Hospitality & Culinary Certification Plan", "Hygiene Assessment for Commercial Catering"], ans: 1, exp: "HACCP is a systematic preventive approach to food safety." },
+        { subject: "Food Production", q: "What is the standard food temperature 'danger zone'?", opts: ["0°C to 4°C", "5°C to 60°C", "65°C to 85°C", "90°C to 100°C"], ans: 1, exp: "Bacteria multiply most rapidly between 5°C and 60°C (41°F to 140°F)." },
+        { subject: "Housekeeping", q: "What is 'Par Stock' in hotel housekeeping?", opts: ["Expired amenities", "Standard quantity of linen/supplies needed", "VIP room list", "Staff shift roster"], ans: 1, exp: "Par stock is the baseline inventory level needed to maintain uninterrupted operations." },
+        { subject: "Housekeeping", q: "Which service is performed in the evening to prepare the guest bed for sleep?", opts: ["Deep cleaning", "Turndown service", "Preventive maintenance", "Inventory check"], ans: 1, exp: "Turndown service readies the room for night comfort." },
+        { subject: "Revenue Management", q: "How is RevPAR calculated?", opts: ["ADR × Occupancy %", "ADR ÷ Occupancy %", "Rooms Sold × Total Rooms", "Total Cost ÷ Rooms Sold"], ans: 0, exp: "RevPAR = Total Room Revenue ÷ Available Rooms, which equals ADR × Occupancy %." },
+        { subject: "Revenue Management", q: "If a hotel sells 80 rooms for $8,000 total room revenue, what is its ADR?", opts: ["$80", "$100", "$120", "$160"], ans: 1, exp: "ADR = $8,000 ÷ 80 rooms = $100." }
+      ];
+
+      const SHLOKAS = [
+        { sa: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥ (BG 2.47)", meaning: "You have a right to perform your prescribed study and duty, without attachment to anxiety over outcomes." },
+        { sa: "योगः कर्मसु कौशलम्॥ (BG 2.50)", meaning: "Yoga is excellence and steadiness in action—work with calm focus and precision." },
+        { sa: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्। (BG 6.5)", meaning: "Elevate yourself through your own disciplined mind; do not let yourself be discouraged." },
+        { sa: "श्रद्धावान् लभते ज्ञानम्। (BG 4.39)", meaning: "One who is sincere, dedicated, and steady attains true knowledge." }
+      ];
+
+      const STORAGE_KEY = "kshira_tutor_v3_state";
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return {
+          quizzesTaken: 0,
+          totalScorePct: 0,
+          studyMinutes: 0,
+          modules: {
+            "Front Office": 20,
+            "F&B Service": 15,
+            "Food Production": 15,
+            "Housekeeping": 10,
+            "Revenue Management": 10
+          }
+        };
+      }
+
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      // Tab navigation
+      function switchTab(tabId) {
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabId);
+        });
+        document.querySelectorAll(".panel").forEach((p) => {
+          p.classList.toggle("active", p.id === "panel-" + tabId);
+        });
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.jump));
+      });
+
+      // Theme toggle
+      const btnToggleTheme = document.getElementById("btnToggleTheme");
+      btnToggleTheme.addEventListener("click", () => {
+        const root = document.documentElement;
+        const isAmoled = root.getAttribute("data-theme") === "amoled";
+        root.setAttribute("data-theme", isAmoled ? "kshira" : "amoled");
+        btnToggleTheme.textContent = isAmoled ? "Switch to AMOLED" : "Switch to Sapphire";
+      });
+
+      document.getElementById("btnQuickQuiz").addEventListener("click", () => {
+        switchTab("quiz");
+        startQuiz();
+      });
+
+      // AI Tutor
+      const chatBox = document.getElementById("chatBox");
+      const tutorInput = document.getElementById("tutorInput");
+      const voiceStatus = document.getElementById("voiceStatus");
+      const chkAutoSpeak = document.getElementById("chkAutoSpeak");
+      let lastAiAnswer = "";
+
+      function appendMessage(role, meta, text) {
+        const div = document.createElement("div");
+        div.className = "msg " + role;
+        const m = document.createElement("div");
+        m.className = "msg-meta";
+        m.textContent = meta;
+        const b = document.createElement("div");
+        b.textContent = text;
+        div.appendChild(m);
+        div.appendChild(b);
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      function speakText(text) {
+        if (!("speechSynthesis" in window) || !text) {
+          voiceStatus.textContent = "Speech synthesis unavailable.";
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 1.0;
+        utter.onstart = () => { voiceStatus.textContent = "Speaking..."; };
+        utter.onend = () => { voiceStatus.textContent = "Voice ready"; };
+        window.speechSynthesis.speak(utter);
+      }
+
+      async function fetchWikipediaSummary(query) {
+        const url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(query.trim().replace(/\s+/g, "_"));
+        const res = await fetch(url, { headers: { "Accept": "application/json" } });
+        if (!res.ok) throw new Error("Wikipedia lookup unavailable");
+        const data = await res.json();
+        if (data.extract) {
+          return {
+            title: data.title || query,
+            extract: data.extract
+          };
+        }
+        throw new Error("No summary found");
+      }
+
+      async function askTutor(rawQuery) {
+        const query = (rawQuery || tutorInput.value || "").trim();
+        if (!query) return;
+        tutorInput.value = "";
+        appendMessage("user", "Shraddha", query);
+
+        const qLower = query.toLowerCase();
+        const kbHit = OFFLINE_KB.find((item) => item.keywords.some((kw) => qLower.includes(kw)));
+
+        if (kbHit) {
+          lastAiAnswer = kbHit.body;
+          appendMessage("ai", "Offline Sanctuary KB • " + kbHit.title, kbHit.body);
+          if (chkAutoSpeak.checked) speakText(lastAiAnswer);
+          return;
+        }
+
+        appendMessage("ai", "Autonomous Research", "Searching Wikipedia for: " + query + " ...");
+        const pendingNode = chatBox.lastElementChild;
+        try {
+          const wiki = await fetchWikipediaSummary(query);
+          lastAiAnswer = wiki.extract;
+          pendingNode.querySelector(".msg-meta").textContent = "Wikipedia Retrieval • " + wiki.title;
+          pendingNode.lastElementChild.textContent = wiki.extract;
+          if (chkAutoSpeak.checked) speakText(lastAiAnswer);
+        } catch (err) {
+          const fallback = "I could not reach Wikipedia right now (offline or network restricted). Try asking about Guest Cycle, RevPAR, ADR, HACCP, Silver Service, Par Stock, or Bhagavad Gita 2.47.";
+          lastAiAnswer = fallback;
+          pendingNode.querySelector(".msg-meta").textContent = "Sanctuary Fallback";
+          pendingNode.lastElementChild.textContent = fallback;
+        }
+      }
+
+      document.getElementById("btnAskTutor").addEventListener("click", () => askTutor());
+      tutorInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); askTutor(); }
+      });
+      document.getElementById("btnClearChat").addEventListener("click", () => {
+        chatBox.innerHTML = "";
+        appendMessage("ai", "Sanctuary AI Tutor", "Thread cleared. Ask any BHM hospitality, Bhagavad Gita, or general topic question.");
+      });
+      document.querySelectorAll("[data-prompt]").forEach((chip) => {
+        chip.addEventListener("click", () => askTutor(chip.dataset.prompt));
+      });
+      document.getElementById("btnReadLast").addEventListener("click", () => speakText(lastAiAnswer));
+      document.getElementById("btnStopAudio").addEventListener("click", () => {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        voiceStatus.textContent = "Audio stopped";
+      });
+      document.getElementById("btnVoiceAsk").addEventListener("click", () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          voiceStatus.textContent = "Voice input not supported in this browser.";
+          return;
+        }
+        const rec = new SR();
+        rec.lang = "en-US";
+        voiceStatus.textContent = "Listening...";
+        rec.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          voiceStatus.textContent = "Heard: " + transcript;
+          askTutor(transcript);
+        };
+        rec.onerror = () => { voiceStatus.textContent = "Voice recognition error."; };
+        rec.start();
+      });
+
+      appendMessage("ai", "Sanctuary AI Tutor", "Namaste, Shraddha! Ask me anything about Front Office, F&B Service, Food Production, Housekeeping, Revenue Management, or the Bhagavad Gita.");
+
+      // Quiz Mode
+      const quizStage = document.getElementById("quizStage");
+      let quizItems = [];
+      let quizIdx = 0;
+      let quizScore = 0;
+      let quizSubjectSelected = "ALL";
+
+      function startQuiz() {
+        quizSubjectSelected = document.getElementById("quizSubject").value;
+        const count = parseInt(document.getElementById("quizCount").value, 10) || 5;
+        let pool = QUIZ_BANK.slice();
+        if (quizSubjectSelected !== "ALL") {
+          pool = pool.filter((item) => item.subject === quizSubjectSelected);
+        }
+        // Shuffle
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+        quizItems = pool.slice(0, Math.min(count, pool.length));
+        quizIdx = 0;
+        quizScore = 0;
+        renderQuizQuestion();
+      }
+
+      function renderQuizQuestion() {
+        quizStage.innerHTML = "";
+        if (quizIdx >= quizItems.length) {
+          const pct = Math.round((quizScore / Math.max(1, quizItems.length)) * 100);
+          state.quizzesTaken += 1;
+          state.totalScorePct += pct;
+          const touched = new Set(quizItems.map((q) => q.subject));
+          touched.forEach((subj) => {
+            state.modules[subj] = Math.min(100, (state.modules[subj] || 0) + 10);
+          });
+          saveState();
+          renderProgress();
+
+          const h = document.createElement("h3");
+          h.textContent = "Quiz Complete — " + quizScore + " / " + quizItems.length + " (" + pct + "%)";
+          const p = document.createElement("p");
+          p.style.margin = "8px 0 14px";
+          p.style.color = "var(--text-secondary)";
+          p.textContent = "Progress tracker updated automatically.";
+          const retry = document.createElement("button");
+          retry.type = "button";
+          retry.className = "btn btn-primary";
+          retry.textContent = "Retake Quiz";
+          retry.addEventListener("click", startQuiz);
+          quizStage.appendChild(h);
+          quizStage.appendChild(p);
+          quizStage.appendChild(retry);
+          return;
+        }
+
+        const item = quizItems[quizIdx];
+        const meta = document.createElement("div");
+        meta.style.fontSize = "0.78rem";
+        meta.style.color = "var(--champagne)";
+        meta.textContent = "Question " + (quizIdx + 1) + " of " + quizItems.length + " • " + item.subject;
+
+        const qEl = document.createElement("div");
+        qEl.className = "quiz-q";
+        qEl.textContent = item.q;
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "quiz-options";
+
+        const fb = document.createElement("div");
+        fb.className = "feedback-box";
+        fb.style.display = "none";
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "btn btn-primary";
+        nextBtn.textContent = quizIdx === quizItems.length - 1 ? "Finish Quiz" : "Next Question →";
+        nextBtn.style.display = "none";
+        nextBtn.addEventListener("click", () => {
+          quizIdx += 1;
+          renderQuizQuestion();
+        });
+
+        item.opts.forEach((optText, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = optText;
+          btn.addEventListener("click", () => {
+            const allBtns = optsWrap.querySelectorAll(".opt-btn");
+            allBtns.forEach((b) => { b.disabled = true; });
+            if (i === item.ans) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              fb.textContent = "Correct! " + item.exp;
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.ans].classList.add("correct");
+              fb.textContent = "Incorrect. " + item.exp;
+            }
+            fb.style.display = "block";
+            nextBtn.style.display = "inline-block";
+          });
+          optsWrap.appendChild(btn);
+        });
+
+        quizStage.appendChild(meta);
+        quizStage.appendChild(qEl);
+        quizStage.appendChild(optsWrap);
+        quizStage.appendChild(fb);
+        quizStage.appendChild(nextBtn);
+      }
+
+      document.getElementById("btnStartQuiz").addEventListener("click", startQuiz);
+
+      // Study Terminal
+      const timerDisplay = document.getElementById("timerDisplay");
+      const timerStatus = document.getElementById("timerStatus");
+      let totalSeconds = 25 * 60;
+      let remainingSeconds = totalSeconds;
+      let timerId = null;
+
+      function updateTimerUI() {
+        const m = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+        const s = String(remainingSeconds % 60).padStart(2, "0");
+        timerDisplay.textContent = m + ":" + s;
+      }
+
+      document.querySelectorAll("[data-minutes]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          clearInterval(timerId); timerId = null;
+          totalSeconds = parseInt(btn.dataset.minutes, 10) * 60;
+          remainingSeconds = totalSeconds;
+          updateTimerUI();
+          timerStatus.textContent = "Mode set to " + btn.dataset.minutes + " minutes.";
+        });
+      });
+
+      document.getElementById("btnTimerStart").addEventListener("click", () => {
+        if (timerId) return;
+        timerStatus.textContent = "Session running...";
+        timerId = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds -= 1;
+            updateTimerUI();
+          } else {
+            clearInterval(timerId); timerId = null;
+            timerStatus.textContent = "Session complete! Click Log Complete to save.";
+          }
+        }, 1000);
+      });
+
+      document.getElementById("btnTimerPause").addEventListener("click", () => {
+        clearInterval(timerId); timerId = null;
+        timerStatus.textContent = "Paused";
+      });
+
+      document.getElementById("btnTimerReset").addEventListener("click", () => {
+        clearInterval(timerId); timerId = null;
+        remainingSeconds = totalSeconds;
+        updateTimerUI();
+        timerStatus.textContent = "Reset";
+      });
+
+      document.getElementById("btnTimerLog").addEventListener("click", () => {
+        const mins = Math.max(1, Math.round((totalSeconds - remainingSeconds) / 60) || Math.round(totalSeconds / 60));
+        state.studyMinutes += mins;
+        saveState();
+        renderProgress();
+        timerStatus.textContent = "Logged " + mins + " study minutes.";
+      });
+
+      let shlokaIdx = 0;
+      function renderShloka() {
+        document.getElementById("shlokaSa").textContent = SHLOKAS[shlokaIdx].sa;
+        document.getElementById("shlokaMeaning").textContent = SHLOKAS[shlokaIdx].meaning;
+      }
+      document.getElementById("btnNextShloka").addEventListener("click", () => {
+        shlokaIdx = (shlokaIdx + 1) % SHLOKAS.length;
+        renderShloka();
+      });
+      renderShloka();
+
+      // Progress Tracker
+      function renderProgress() {
+        document.getElementById("statQuizzes").textContent = String(state.quizzesTaken);
+        const avg = state.quizzesTaken > 0 ? Math.round(state.totalScorePct / state.quizzesTaken) : 0;
+        document.getElementById("statAvg").textContent = avg + "%";
+        document.getElementById("statMinutes").textContent = String(state.studyMinutes);
+
+        const list = document.getElementById("progressList");
+        list.innerHTML = "";
+        MODULES.forEach((mod) => {
+          const pct = state.modules[mod] || 0;
+          const item = document.createElement("div");
+          item.className = "progress-item";
+          const head = document.createElement("div");
+          head.className = "progress-head";
+          const name = document.createElement("span");
+          name.textContent = mod;
+          const val = document.createElement("span");
+          val.style.color = "var(--champagne)";
+          val.textContent = pct + "%";
+          head.appendChild(name);
+          head.appendChild(val);
+
+          const track = document.createElement("div");
+          track.className = "progress-track";
+          const fill = document.createElement("div");
+          fill.className = "progress-fill";
+          fill.style.width = pct + "%";
+          track.appendChild(fill);
+
+          item.appendChild(head);
+          item.appendChild(track);
+          list.appendChild(item);
+        });
+      }
+
+      document.getElementById("btnResetProgress").addEventListener("click", () => {
+        state = {
+          quizzesTaken: 0,
+          totalScorePct: 0,
+          studyMinutes: 0,
+          modules: {
+            "Front Office": 0,
+            "F&B Service": 0,
+            "Food Production": 0,
+            "Housekeeping": 0,
+            "Revenue Management": 0
+          }
+        };
+        saveState();
+        renderProgress();
+      });
+
+      renderProgress();
+    })();
+  </script>
+</body>
+</html>
