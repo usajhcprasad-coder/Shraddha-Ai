@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shraddhaai.org — Syllabus Question Papers &amp; Admin Sanctuary</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root {
+  --bg-abyss: #030917;
+  --bg-midnight: #07142b;
+  --bg-sapphire: #0d2347;
+  --surface-glass: rgba(11, 25, 50, 0.80);
+  --surface-inset: rgba(5, 13, 29, 0.82);
+  --champagne: #ebd39f;
+  --gold-royal: #d4af37;
+  --amber-cta: #e59a0c;
+  --amber-cta-dark: #c47d00;
+  --celestial: #7dd3fc;
+  --emerald: #34d399;
+  --rose: #fb7185;
+  --amber: #fbbf24;
+  --text-primary: #f8fafc;
+  --text-muted: rgba(186, 204, 226, 0.78);
+  --border-hairline: rgba(226, 232, 240, 0.15);
+  --border-gold: rgba(235, 211, 159, 0.42);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(235, 211, 159, 0.12), transparent 60%),
+    radial-gradient(ellipse 90% 55% at 50% 100%, rgba(56, 189, 248, 0.16), transparent 70%),
+    linear-gradient(180deg, var(--bg-abyss) 0%, var(--bg-midnight) 50%, var(--bg-sapphire) 100%);
+  line-height: 1.45;
+}
+
+.glass-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-gold);
+  border-radius: 16px;
+  box-shadow: 0 18px 44px -12px rgba(2, 6, 17, 0.82);
+}
+
+.subject-card {
+  background: rgba(11, 25, 50, 0.84);
+  border: 1px solid rgba(235, 211, 159, 0.25);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px -10px rgba(2, 6, 17, 0.72);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.subject-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-gold);
+}
+
+.btn-amber {
+  background: linear-gradient(135deg, #f5b93a 0%, var(--gold-royal) 55%, var(--amber-cta-dark) 100%);
+  color: #07101f;
+  font-weight: 700;
+  border-radius: 9px;
+  transition: opacity 0.18s ease, transform 0.15s ease;
+}
+.btn-amber:hover:not(:disabled) { opacity: 0.94; transform: translateY(-1px); }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--champagne) 0%, var(--gold-royal) 100%);
+  color: #030917;
+  font-weight: 700;
+  border-radius: 9px;
+  transition: opacity 0.18s ease, transform 0.15s ease;
+}
+.btn-gold:hover:not(:disabled) { opacity: 0.94; transform: translateY(-1px); }
+.btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  border: 1px solid var(--border-hairline);
+  border-radius: 9px;
+  color: var(--celestial);
+  background: rgba(56, 189, 248, 0.08);
+  font-weight: 600;
+  transition: background 0.18s ease;
+}
+.btn-secondary:hover:not(:disabled) { background: rgba(56, 189, 248, 0.16); }
+.btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.field-input {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  background: var(--surface-inset);
+  border: 1px solid var(--border-hairline);
+  border-radius: 9px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.field-input:focus {
+  border-color: var(--celestial);
+  box-shadow: 0 0 0 2px rgba(125, 211, 252, 0.18);
+}
+select.field-input option { background: #07142b; color: #f8fafc; }
+
+.badge-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.badge-readonly {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--celestial);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(125, 211, 252, 0.4);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.alert-box {
+  font-size: 12.5px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+}
+.alert-info { background: rgba(56, 189, 248, 0.12); border-color: rgba(125, 211, 252, 0.35); color: var(--celestial); }
+.alert-success { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.4); color: var(--emerald); }
+.alert-error { background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.4); color: var(--rose); }
+.alert-warning { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.4); color: var(--amber); }
+
+.tab-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.tab-btn:hover { color: var(--text-primary); }
+.tab-btn.active {
+  background: rgba(235, 211, 159, 0.16);
+  color: var(--champagne);
+  border-color: rgba(235, 211, 159, 0.35);
+}
+
+/* Menu Dropdown */
+.menu-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 240px;
+  background: #08162f;
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85);
+  z-index: 900;
+}
+.menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.menu-item:hover {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(125, 211, 252, 0.25);
+}
+.menu-item.active {
+  background: rgba(235, 211, 159, 0.14);
+  border-color: rgba(235, 211, 159, 0.35);
+  color: var(--champagne);
+}
+
+.hidden { display: none !important; }
+
+/* Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 9, 23, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 1000;
+}
+.modal-card {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  background: #0b1932;
+  border: 1px solid var(--border-gold);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+}
+.modal-body {
+  flex: 1;
+  overflow: auto;
+  background: var(--surface-inset);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 200px;
+}
+.modal-body iframe {
+  width: 100%;
+  height: 60vh;
+  border: none;
+  border-radius: 8px;
+  background: #ffffff;
+}
+.modal-body img { max-width: 100%; border-radius: 8px; display: block; margin: 0 auto; }
+.modal-body pre { white-space: pre-wrap; word-break: break-word; font-size: 12.5px; color: var(--text-primary); }
+
+.btn-chip {
+  border: 1px solid var(--border-hairline);
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--celestial);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  text-decoration: none;
+}
+.btn-chip:hover { background: rgba(56, 189, 248, 0.2); }
+.btn-chip-gold {
+  color: var(--champagne);
+  background: rgba(212, 175, 55, 0.12);
+  border-color: rgba(235, 211, 159, 0.35);
+}
+.btn-chip-gold:hover { background: rgba(212, 175, 55, 0.22); }
+.btn-chip-danger {
+  color: var(--rose);
+  background: rgba(251, 113, 133, 0.1);
+  border-color: rgba(251, 113, 133, 0.35);
+}
+.btn-chip-danger:hover { background: rgba(251, 113, 133, 0.2); }
+</style>
+</head>
+<body class="px-3 py-4 sm:px-5 sm:py-5">
+
+<div class="mx-auto flex w-full max-w-5xl flex-col gap-4">
+
+  <!-- Compact Top Header with Menu Button -->
+  <header class="glass-card relative flex items-center justify-between gap-3 px-4 py-3">
+    <button id="brand-home-btn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none">
+      <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#ebd39f]/45 bg-[#050d1d]/90">
+        <svg class="h-5 w-5 text-[#ebd39f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="text-sm font-bold leading-tight tracking-tight text-white sm:text-base">Shraddhaai.org</div>
+        <div class="flex items-center gap-1.5 text-[11px] text-slate-300/80">
+          <span id="sync-dot" class="inline-block h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_#fbbf24]"></span>
+          <span id="sync-status-text">Initializing...</span>
+        </div>
+      </div>
+    </button>
+
+    <!-- Navigation Menu Trigger -->
+    <div class="relative">
+      <button
+        id="menu-toggle-btn"
+        type="button"
+        class="flex items-center gap-2 rounded-lg border border-[#ebd39f]/45 bg-[#050d1d]/85 px-3 py-2 text-xs font-bold text-[#ebd39f] transition hover:bg-[#ebd39f]/10"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="main-menu"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <!-- Dropdown Menu -->
+      <nav id="main-menu" class="menu-panel hidden" aria-label="Main Navigation Menu">
+        <button id="nav-home-btn" type="button" class="menu-item active">
+          <span aria-hidden="true">&#8962;</span>
+          <span>Home Overview</span>
+        </button>
+        <button id="nav-papers-btn" type="button" class="menu-item">
+          <span aria-hidden="true">&#128196;</span>
+          <span>Question Papers</span>
+        </button>
+        <button id="nav-admin-btn" type="button" class="menu-item">
+          <span aria-hidden="true">&#128272;</span>
+          <span>Admin Access</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 0. COMPACT HOME OVERVIEW                                  -->
+  <!-- ========================================================= -->
+  <main id="home-view" class="flex flex-col gap-4">
+    <section class="glass-card p-5 sm:p-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div class="badge-gold mb-2">Compact Portal</div>
+          <h1 class="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Welcome to Shraddhaai.org
+          </h1>
+          <p class="mt-1 max-w-xl text-xs text-slate-300/85 sm:text-sm">
+            Tap <strong>Menu</strong> in the top-right corner to access <strong>Question Papers</strong> (read-only archive) or <strong>Admin Access</strong>.
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-wrap gap-2">
+          <button id="home-open-menu-btn" type="button" class="btn-amber px-4 py-2 text-xs">
+            Open Menu
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4 grid grid-cols-2 gap-3 border-t border-slate-200/10 pt-4 sm:grid-cols-3">
+        <div class="rounded-xl border border-slate-200/15 bg-[#050d1d]/70 px-3.5 py-2.5">
+          <div class="text-[11px] font-medium text-slate-400">Syllabus Subjects</div>
+          <div id="home-subject-count" class="mt-0.5 text-lg font-bold text-[#ebd39f]">5</div>
+        </div>
+        <div class="rounded-xl border border-slate-200/15 bg-[#050d1d]/70 px-3.5 py-2.5">
+          <div class="text-[11px] font-medium text-slate-400">Published Papers</div>
+          <div id="home-paper-count" class="mt-0.5 text-lg font-bold text-[#7dd3fc]">0</div>
+        </div>
+        <div class="col-span-2 rounded-xl border border-slate-200/15 bg-[#050d1d]/70 px-3.5 py-2.5 sm:col-span-1">
+          <div class="text-[11px] font-medium text-slate-400">Access Mode</div>
+          <div class="mt-0.5 text-sm font-bold text-emerald-400">Menu &rarr; Question Papers</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 1. QUESTION PAPERS (STUDENT PORTAL — READ-ONLY)           -->
+  <!-- ========================================================= -->
+  <main id="student-portal-view" class="hidden flex-col gap-4">
+    <section class="glass-card p-4 sm:p-5">
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <div class="badge-readonly mb-2">
+            <span aria-hidden="true">&#128274;</span> Read-Only Archive
+          </div>
+          <h1 class="text-lg font-bold tracking-tight text-white sm:text-xl">
+            Syllabus Question Papers
+          </h1>
+        </div>
+
+        <div class="flex w-full flex-col gap-2 sm:flex-row md:w-auto">
+          <div class="relative w-full sm:w-56">
+            <input
+              id="student-search-input"
+              type="text"
+              placeholder="Search subjects or papers..."
+              class="field-input pr-8"
+              aria-label="Search subjects or question papers"
+            />
+            <svg class="pointer-events-none absolute right-2.5 top-2.5 h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>
+            </svg>
+          </div>
+          <select id="student-subject-filter" class="field-input w-full sm:w-52" aria-label="Filter by subject">
+            <option value="ALL">All Syllabus Subjects</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Syllabus Subject Cards">
+      <div id="student-subjects-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 2. ADMIN ACCESS, MOBILE OTP & SANCTUARY                   -->
+  <!-- ========================================================= -->
+  <main id="admin-portal-view" class="hidden w-full flex-col items-center">
+    <div class="glass-card w-full max-w-lg p-4 sm:p-6">
+
+      <div id="admin-sync-banner" class="alert-box alert-warning mb-3 text-[11.5px] font-semibold">
+        <span id="admin-sync-banner-text">Local Preview Mode (paste firebaseConfig to enable live cross-device sync)</span>
+      </div>
+
+      <div class="badge-gold mb-2">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        Single-Admin Lock
+      </div>
+      <h1 class="text-lg font-bold tracking-tight text-white sm:text-xl">Admin Access &amp; Mobile OTP</h1>
+      <p class="mt-0.5 mb-4 text-xs text-slate-300/80">
+        Single admin mobile lock. Password changes require Mobile OTP verification.
+      </p>
+
+      <div id="global-status" class="alert-box mb-3 hidden" role="status" aria-live="polite"></div>
+
+      <!-- Auth Shell -->
+      <div id="auth-shell">
+        <div class="mb-4 grid grid-cols-3 gap-1 rounded-xl border border-slate-200/15 bg-[#050d1d]/80 p-1" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="login" role="tab" aria-selected="true">Login</button>
+          <button class="tab-btn" type="button" data-tab="setup" role="tab" aria-selected="false">Setup</button>
+          <button class="tab-btn" type="button" data-tab="reset" role="tab" aria-selected="false">Reset OTP</button>
+        </div>
+
+        <!-- Tab 1: Login -->
+        <section id="tab-login" class="panel block" role="tabpanel">
+          <form id="login-form" autocomplete="off" class="flex flex-col gap-3">
+            <div>
+              <label for="login-username" class="mb-1 block text-xs font-medium text-slate-200">Admin Username</label>
+              <input id="login-username" type="text" class="field-input" placeholder="Enter admin username" required />
+            </div>
+            <div>
+              <label for="login-password" class="mb-1 block text-xs font-medium text-slate-200">Password</label>
+              <div class="relative flex items-center">
+                <input id="login-password" type="password" class="field-input pr-12" placeholder="Enter password" required />
+                <button class="toggle-pw absolute right-2.5 bg-transparent text-[11.5px] font-semibold text-[#7dd3fc]" type="button" data-target="login-password">Show</button>
+              </div>
+            </div>
+            <button class="btn-gold mt-1 w-full px-4 py-2.5 text-xs" type="submit">Unlock Admin Sanctuary</button>
+            <button class="w-full bg-transparent text-center text-[11.5px] text-[#7dd3fc] underline" type="button" id="goto-reset-btn">
+              Change / Forgot Password? Verify via OTP
+            </button>
+          </form>
+        </section>
+
+        <!-- Tab 2: Admin Setup -->
+        <section id="tab-setup" class="panel hidden" role="tabpanel">
+          <div id="setup-locked-banner" class="alert-box alert-warning mb-3 hidden">
+            <strong>Single-Admin Security Active:</strong> An admin account is already registered to mobile
+            <strong id="locked-mobile-display"></strong>. New registrations are permanently disabled.
+          </div>
+
+          <form id="setup-form" autocomplete="off" class="flex flex-col gap-2.5">
+            <div>
+              <label for="setup-username" class="mb-1 block text-xs font-medium text-slate-200">Custom Admin Username</label>
+              <input id="setup-username" type="text" class="field-input" placeholder="e.g. shraddha_admin" required minlength="3" />
+            </div>
+            <div>
+              <label for="setup-mobile" class="mb-1 block text-xs font-medium text-slate-200">Authorized Mobile Number</label>
+              <input id="setup-mobile" type="tel" class="field-input" placeholder="e.g. +919876543210" required />
+            </div>
+            <div>
+              <label for="setup-password" class="mb-1 block text-xs font-medium text-slate-200">Password (min 6 chars)</label>
+              <div class="relative flex items-center">
+                <input id="setup-password" type="password" class="field-input pr-12" placeholder="Create password" required minlength="6" />
+                <button class="toggle-pw absolute right-2.5 bg-transparent text-[11.5px] font-semibold text-[#7dd3fc]" type="button" data-target="setup-password">Show</button>
+              </div>
+            </div>
+            <div>
+              <label for="setup-confirm" class="mb-1 block text-xs font-medium text-slate-200">Confirm Password</label>
+              <div class="relative flex items-center">
+                <input id="setup-confirm" type="password" class="field-input pr-12" placeholder="Confirm password" required minlength="6" />
+                <button class="toggle-pw absolute right-2.5 bg-transparent text-[11.5px] font-semibold text-[#7dd3fc]" type="button" data-target="setup-confirm">Show</button>
+              </div>
+            </div>
+            <button class="btn-gold mt-1 w-full px-4 py-2.5 text-xs" type="submit">Register Single Admin Account</button>
+          </form>
+        </section>
+
+        <!-- Tab 3: Reset OTP -->
+        <section id="tab-reset" class="panel hidden" role="tabpanel">
+          <form id="reset-form" autocomplete="off" class="flex flex-col gap-2.5">
+            <div>
+              <label for="reset-mobile" class="mb-1 block text-xs font-medium text-slate-200">Registered Mobile Number</label>
+              <input id="reset-mobile" type="tel" class="field-input" placeholder="Enter registered mobile" required />
+            </div>
+            <button class="btn-secondary w-full px-4 py-2 text-xs" type="button" id="send-otp-btn">Send 6-Digit Verification OTP</button>
+
+            <div id="otp-demo-box" class="alert-box alert-info hidden"></div>
+
+            <div id="otp-step-2" class="hidden flex-col gap-2.5 pt-1">
+              <div>
+                <label for="reset-otp" class="mb-1 block text-xs font-medium text-slate-200">6-Digit OTP</label>
+                <input id="reset-otp" type="text" inputmode="numeric" maxlength="6" class="field-input" placeholder="000000" />
+              </div>
+              <div>
+                <label for="reset-new-password" class="mb-1 block text-xs font-medium text-slate-200">New Password (min 6 chars)</label>
+                <div class="relative flex items-center">
+                  <input id="reset-new-password" type="password" class="field-input pr-12" placeholder="Enter new password" minlength="6" />
+                  <button class="toggle-pw absolute right-2.5 bg-transparent text-[11.5px] font-semibold text-[#7dd3fc]" type="button" data-target="reset-new-password">Show</button>
+                </div>
+              </div>
+              <div>
+                <label for="reset-confirm-password" class="mb-1 block text-xs font-medium text-slate-200">Confirm New Password</label>
+                <div class="relative flex items-center">
+                  <input id="reset-confirm-password" type="password" class="field-input pr-12" placeholder="Confirm new password" minlength="6" />
+                  <button class="toggle-pw absolute right-2.5 bg-transparent text-[11.5px] font-semibold text-[#7dd3fc]" type="button" data-target="reset-confirm-password">Show</button>
+                </div>
+              </div>
+              <button class="btn-gold w-full px-4 py-2.5 text-xs" type="submit">Verify OTP &amp; Change Password</button>
+              <button class="btn-secondary w-full px-4 py-2 text-xs" type="button" id="resend-otp-btn">Resend OTP</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Unlocked Admin Sanctuary -->
+      <section id="unlocked-view" class="hidden flex-col gap-4">
+        <div class="rounded-xl border border-emerald-400/35 bg-emerald-400/10 px-4 py-3 text-center">
+          <h2 class="text-base font-bold text-emerald-400">Admin Sanctuary Unlocked</h2>
+          <p class="text-xs text-slate-200">
+            Welcome back, <strong id="active-admin-name" class="text-[#ebd39f]"></strong>.
+          </p>
+        </div>
+
+        <!-- Manage Question Papers -->
+        <div class="rounded-xl border border-[#ebd39f]/40 bg-[#050d1d]/80 p-3.5" aria-label="Admin Question Paper Manager">
+          <div class="mb-2.5 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#ebd39f]">&#128196; Manage Question Papers</span>
+            <span id="admin-qp-count" class="text-[11px] text-slate-300/75">0 files</span>
+          </div>
+
+          <form id="qp-upload-form" class="flex flex-col gap-2.5">
+            <div>
+              <label for="qp-subject-select" class="mb-1 block text-[11.5px] font-medium text-slate-200">Subject</label>
+              <select id="qp-subject-select" class="field-input" required></select>
+            </div>
+
+            <div class="rounded-lg border border-slate-200/10 bg-[#0b1932]/60 px-2.5 py-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-[#7dd3fc]">Need a new subject?</span>
+                <button type="button" id="toggle-custom-subject-btn" class="text-[11px] font-semibold text-[#ebd39f] underline">+ Add Subject</button>
+              </div>
+              <div id="custom-subject-box" class="mt-2 hidden flex-col gap-2 sm:flex-row">
+                <input id="custom-subject-input" type="text" class="field-input text-xs" placeholder="e.g. Housekeeping Operations II" />
+                <button id="add-custom-subject-btn" type="button" class="btn-secondary shrink-0 px-3 py-1.5 text-xs">Add</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div>
+                <label for="qp-title-input" class="mb-1 block text-[11.5px] font-medium text-slate-200">Paper Title</label>
+                <input id="qp-title-input" type="text" class="field-input" placeholder="e.g. Final Exam Paper" required />
+              </div>
+              <div>
+                <label for="qp-tag-input" class="mb-1 block text-[11.5px] font-medium text-slate-200">Year / Sem Tag</label>
+                <input id="qp-tag-input" type="text" class="field-input" placeholder="e.g. 2026 • Sem 3" />
+              </div>
+            </div>
+
+            <div>
+              <label for="qp-file-input" class="mb-1 block text-[11.5px] font-medium text-slate-200">File (PDF, Image, TXT, DOC, DOCX)</label>
+              <input id="qp-file-input" type="file" accept=".pdf,.txt,.doc,.docx,image/*" class="field-input cursor-pointer" required />
+            </div>
+
+            <button id="qp-upload-btn" class="btn-gold w-full px-4 py-2.5 text-xs" type="submit">
+              Upload &amp; Publish to Question Papers
+            </button>
+          </form>
+
+          <div class="mt-4 border-t border-slate-200/15 pt-3">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-300/80">Published</span>
+              <select id="admin-subject-filter" class="field-input w-44 py-1 text-[11.5px]" aria-label="Filter uploaded papers by subject">
+                <option value="ALL">All Subjects</option>
+              </select>
+            </div>
+            <div id="admin-qp-list" class="flex flex-col gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Compact Music Player -->
+        <div class="rounded-xl border border-[#ebd39f]/35 bg-[#050d1d]/80 p-3" aria-label="Sanctuary Music Player">
+          <div class="mb-1.5 flex items-center justify-between">
+            <span class="text-[11.5px] font-bold text-[#ebd39f]">&#9835; Sanctuary Player</span>
+            <span id="player-status" class="text-[10.5px] text-slate-400">No audio</span>
+          </div>
+          <div id="track-title" class="mb-2 truncate text-[11.5px] text-slate-100">Select audio files to start playback</div>
+          <audio id="audio-element" preload="metadata"></audio>
+
+          <div class="mb-2 flex items-center gap-2">
+            <span id="current-time" class="min-w-[30px] text-center text-[10.5px] text-slate-400">0:00</span>
+            <input id="seek-bar" type="range" min="0" max="100" value="0" step="0.1" class="flex-1 cursor-pointer accent-[#d4af37]" aria-label="Seek audio" />
+            <span id="total-duration" class="min-w-[30px] text-center text-[10.5px] text-slate-400">0:00</span>
+          </div>
+
+          <div class="mb-2 flex items-center justify-center gap-1.5">
+            <button type="button" id="prev-track-btn" class="rounded-md border border-slate-200/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white hover:border-[#ebd39f]/50">&#9664;&#9664;</button>
+            <button type="button" id="play-pause-btn" class="btn-gold min-w-[70px] px-3 py-1 text-[11px]">Play</button>
+            <button type="button" id="stop-track-btn" class="rounded-md border border-slate-200/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white hover:border-[#ebd39f]/50">&#9632;</button>
+            <button type="button" id="next-track-btn" class="rounded-md border border-slate-200/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white hover:border-[#ebd39f]/50">&#9654;&#9654;</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-[10.5px] text-slate-400">
+              <span>Vol</span>
+              <input id="volume-bar" type="range" min="0" max="1" step="0.05" value="0.8" class="w-16 cursor-pointer accent-[#7dd3fc]" aria-label="Volume" />
+            </div>
+            <label for="audio-file-input" class="cursor-pointer rounded-md border border-[#7dd3fc]/35 bg-[#38bdf8]/10 px-2 py-1 text-[10.5px] font-semibold text-[#7dd3fc] hover:bg-[#38bdf8]/20">
+              + Add Audio
+            </label>
+            <input id="audio-file-input" type="file" accept="audio/*" multiple class="hidden" />
+          </div>
+        </div>
+
+        <button id="logout-btn" type="button" class="btn-secondary w-full px-4 py-2 text-xs">
+          Lock &amp; Sign Out
+        </button>
+      </section>
+
+      <hr class="my-4 border-slate-200/10" />
+      <p class="text-[11px] leading-relaxed text-slate-400">
+        <strong class="text-[#ebd39f]">Sync Note:</strong> Paste your Firebase credentials into <code>firebaseConfig</code> for live syncing. Otherwise it runs in <strong>Local Preview Mode</strong> via <code>localStorage</code>.
+      </p>
+    </div>
+  </main>
+
+</div>
+
+<!-- Subject Paper List Modal -->
+<div id="subject-papers-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title">
+  <div class="modal-card">
+    <div class="flex items-start justify-between gap-3 border-b border-slate-200/15 pb-2.5">
+      <div class="flex items-center gap-2.5">
+        <div id="subject-modal-icon" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#ebd39f]/35 bg-[#050d1d]/80 text-[#f5b93a]"></div>
+        <div>
+          <div class="badge-readonly mb-0.5">&#128274; Read-Only</div>
+          <h2 id="subject-modal-title" class="text-base font-bold text-white sm:text-lg">Subject</h2>
+          <p id="subject-modal-count" class="text-[11px] text-slate-400">0 question papers</p>
+        </div>
+      </div>
+      <button id="subject-modal-close" type="button" class="btn-secondary px-3 py-1.5 text-xs">Close</button>
+    </div>
+    <div id="subject-modal-list" class="modal-body flex flex-col gap-2"></div>
+  </div>
+</div>
+
+<!-- Read-Only File Preview Modal -->
+<div id="qp-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qp-modal-title">
+  <div class="modal-card">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <span class="badge-readonly mb-1">&#128274; Read-Only Preview</span>
+        <h2 id="qp-modal-title" class="text-base font-bold text-white">Question Paper</h2>
+        <p id="qp-modal-meta" class="text-[11px] text-slate-400"></p>
+      </div>
+      <button id="qp-modal-close" type="button" class="btn-secondary px-3 py-1.5 text-xs">Close</button>
+    </div>
+    <div id="qp-modal-body" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- Admin Edit Title Modal -->
+<div id="edit-title-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-heading">
+  <div class="modal-card max-w-sm">
+    <h2 id="edit-modal-heading" class="text-base font-bold text-[#ebd39f]">Edit Question Paper Title</h2>
+    <form id="edit-title-form" class="flex flex-col gap-2.5">
+      <input id="edit-title-input" type="text" class="field-input" required placeholder="Enter new title" />
+      <div class="flex justify-end gap-2">
+        <button id="edit-title-cancel" type="button" class="btn-secondary px-3 py-1.5 text-xs">Cancel</button>
+        <button type="submit" class="btn-gold px-3 py-1.5 text-xs">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+/* =========================================================================
+   FIREBASE CONFIGURATION (PASTE YOUR PROJECT CREDENTIALS HERE)
+   ========================================================================= */
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+const DEFAULT_SUBJECTS = [
+  { id: "front-office-operation-1", name: "Front Office Operation I", icon: "bell" },
+  { id: "sales-and-marketing-new", name: "Sales and Marketing (New Course)", icon: "monitor" },
+  { id: "bar-and-beverage-service-new", name: "Bar and Beverage Service (New Course)", icon: "martini" },
+  { id: "food-science-and-nutrition", name: "Food Science and Nutrition", icon: "molecule" },
+  { id: "cost-and-management-accountancy", name: "Cost and Management Accountancy", icon: "ledger" }
+];
+
+const AUTH_STORAGE_KEY = "shraddha_single_admin_auth_v1";
+const QP_STORAGE_KEY = "shraddha_question_papers_v1";
+const SUBJECTS_STORAGE_KEY = "shraddha_syllabus_subjects_v1";
+const OTP_TTL_MS = 5 * 60 * 1000;
+const OTP_COOLDOWN_SEC = 30;
+
+let subjects = [];
+let questionPapers = [];
+let isAdminAuthenticated = false;
+let editingPaperId = null;
+let pendingOtp = null;
+let otpExpiresAt = 0;
+let resendTimer = null;
+
+let useCloudSync = false;
+let db = null;
+let auth = null;
+let storage = null;
+
+function isFirebaseConfigured() {
+  return (
+    firebaseConfig &&
+    typeof firebaseConfig.apiKey === "string" &&
+    firebaseConfig.apiKey !== "YOUR_API_KEY" &&
+    firebaseConfig.projectId &&
+    firebaseConfig.projectId !== "YOUR_PROJECT_ID"
+  );
+}
+
+function getSubjectIconSvg(iconKey, className = "h-6 w-6") {
+  switch (iconKey) {
+    case "bell":
+      return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v2"/><path d="M9.5 6h5"/><path d="M4 17h16"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M2 20h20"/></svg>`;
+    case "monitor":
+      return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>`;
+    case "martini":
+      return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h8"/><path d="M12 11v11"/><path d="M19 3l-7 8-7-8h14z"/></svg>`;
+    case "molecule":
+      return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M14.2 9.8l3.4-3.4"/><path d="M9.8 14.2l-3.4 3.4"/><path d="M9.8 9.8L6.4 6.4"/><path d="M14.2 14.2l3.4 3.4"/></svg>`;
+    case "ledger":
+      return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 9v6"/><path d="M9.5 10.5c0-.8-.7-1.5-1.5-1.5s-1.5.7-1.5 1.5c0 1.5 3 1.5 3 3 0 .8-.7 1.5-1.5 1.5s-1.5-.7-1.5-1.5"/><path d="M13 10h5"/><path d="M13 14h3"/></svg>`;
+    default:
+      return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`;
+  }
+}
+
+// DOM References
+const syncDot = document.getElementById("sync-dot");
+const syncStatusText = document.getElementById("sync-status-text");
+const adminSyncBanner = document.getElementById("admin-sync-banner");
+const adminSyncBannerText = document.getElementById("admin-sync-banner-text");
+
+const menuToggleBtn = document.getElementById("menu-toggle-btn");
+const mainMenu = document.getElementById("main-menu");
+const brandHomeBtn = document.getElementById("brand-home-btn");
+const homeOpenMenuBtn = document.getElementById("home-open-menu-btn");
+const navHomeBtn = document.getElementById("nav-home-btn");
+const navPapersBtn = document.getElementById("nav-papers-btn");
+const navAdminBtn = document.getElementById("nav-admin-btn");
+
+const homeView = document.getElementById("home-view");
+const studentPortalView = document.getElementById("student-portal-view");
+const adminPortalView = document.getElementById("admin-portal-view");
+const homeSubjectCount = document.getElementById("home-subject-count");
+const homePaperCount = document.getElementById("home-paper-count");
+
+const studentSearchInput = document.getElementById("student-search-input");
+const studentSubjectFilter = document.getElementById("student-subject-filter");
+const studentSubjectsGrid = document.getElementById("student-subjects-grid");
+
+const subjectPapersModal = document.getElementById("subject-papers-modal");
+const subjectModalIcon = document.getElementById("subject-modal-icon");
+const subjectModalTitle = document.getElementById("subject-modal-title");
+const subjectModalCount = document.getElementById("subject-modal-count");
+const subjectModalList = document.getElementById("subject-modal-list");
+const subjectModalClose = document.getElementById("subject-modal-close");
+
+const globalStatus = document.getElementById("global-status");
+const authShell = document.getElementById("auth-shell");
+const unlockedView = document.getElementById("unlocked-view");
+const activeAdminName = document.getElementById("active-admin-name");
+const setupForm = document.getElementById("setup-form");
+const setupLockedBanner = document.getElementById("setup-locked-banner");
+const lockedMobileDisplay = document.getElementById("locked-mobile-display");
+const resetForm = document.getElementById("reset-form");
+const resetMobileInput = document.getElementById("reset-mobile");
+const otpStep2 = document.getElementById("otp-step-2");
+const otpDemoBox = document.getElementById("otp-demo-box");
+const sendOtpBtn = document.getElementById("send-otp-btn");
+const resendOtpBtn = document.getElementById("resend-otp-btn");
+const resetOtpInput = document.getElementById("reset-otp");
+const resetNewPwInput = document.getElementById("reset-new-password");
+const resetConfirmPwInput = document.getElementById("reset-confirm-password");
+
+const qpSubjectSelect = document.getElementById("qp-subject-select");
+const toggleCustomSubjectBtn = document.getElementById("toggle-custom-subject-btn");
+const customSubjectBox = document.getElementById("custom-subject-box");
+const customSubjectInput = document.getElementById("custom-subject-input");
+const addCustomSubjectBtn = document.getElementById("add-custom-subject-btn");
+const qpUploadForm = document.getElementById("qp-upload-form");
+const qpTitleInput = document.getElementById("qp-title-input");
+const qpTagInput = document.getElementById("qp-tag-input");
+const qpFileInput = document.getElementById("qp-file-input");
+const qpUploadBtn = document.getElementById("qp-upload-btn");
+const adminSubjectFilter = document.getElementById("admin-subject-filter");
+const adminQpCount = document.getElementById("admin-qp-count");
+const adminQpList = document.getElementById("admin-qp-list");
+
+const qpModal = document.getElementById("qp-modal");
+const qpModalTitle = document.getElementById("qp-modal-title");
+const qpModalMeta = document.getElementById("qp-modal-meta");
+const qpModalBody = document.getElementById("qp-modal-body");
+const qpModalClose = document.getElementById("qp-modal-close");
+
+const editTitleModal = document.getElementById("edit-title-modal");
+const editTitleForm = document.getElementById("edit-title-form");
+const editTitleInput = document.getElementById("edit-title-input");
+const editTitleCancel = document.getElementById("edit-title-cancel");
+
+// Menu Controls
+function openMenu() {
+  mainMenu.classList.remove("hidden");
+  menuToggleBtn.setAttribute("aria-expanded", "true");
+}
+function closeMenu() {
+  mainMenu.classList.add("hidden");
+  menuToggleBtn.setAttribute("aria-expanded", "false");
+}
+function toggleMenu() {
+  if (mainMenu.classList.contains("hidden")) openMenu();
+  else closeMenu();
+}
+menuToggleBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  toggleMenu();
+});
+homeOpenMenuBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  openMenu();
+});
+document.addEventListener("click", (e) => {
+  if (!mainMenu.contains(e.target) && !menuToggleBtn.contains(e.target)) {
+    closeMenu();
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeMenu();
+});
+
+function switchView(view) {
+  homeView.classList.add("hidden");
+  studentPortalView.classList.add("hidden");
+  studentPortalView.classList.remove("flex");
+  adminPortalView.classList.add("hidden");
+  adminPortalView.classList.remove("flex");
+
+  navHomeBtn.classList.remove("active");
+  navPapersBtn.classList.remove("active");
+  navAdminBtn.classList.remove("active");
+
+  if (view === "home") {
+    homeView.classList.remove("hidden");
+    navHomeBtn.classList.add("active");
+  } else if (view === "papers") {
+    studentPortalView.classList.remove("hidden");
+    studentPortalView.classList.add("flex");
+    navPapersBtn.classList.add("active");
+    renderStudentPortal();
+  } else if (view === "admin") {
+    adminPortalView.classList.remove("hidden");
+    adminPortalView.classList.add("flex");
+    navAdminBtn.classList.add("active");
+    renderAdminManager();
+  }
+  closeMenu();
+}
+
+brandHomeBtn.addEventListener("click", () => switchView("home"));
+navHomeBtn.addEventListener("click", () => switchView("home"));
+navPapersBtn.addEventListener("click", () => switchView("papers"));
+navAdminBtn.addEventListener("click", () => switchView("admin"));
+
+// Helpers
+function updateSyncIndicators(isLive) {
+  if (isLive) {
+    syncDot.className = "inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]";
+    syncStatusText.textContent = "Live Sync";
+    adminSyncBanner.className = "alert-box alert-success mb-3 text-[11.5px] font-semibold";
+    adminSyncBannerText.textContent = "Live Firebase Sync Active — changes publish in real time.";
+  } else {
+    syncDot.className = "inline-block h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_#fbbf24]";
+    syncStatusText.textContent = "Local Preview";
+    adminSyncBanner.className = "alert-box alert-warning mb-3 text-[11.5px] font-semibold";
+    adminSyncBannerText.textContent = "Local Preview Mode — paste firebaseConfig to enable live sync.";
+  }
+}
+function showStatus(msg, type = "info") {
+  globalStatus.textContent = msg;
+  globalStatus.className = "alert-box mb-3 alert-" + type;
+  globalStatus.classList.remove("hidden");
+}
+function clearStatus() {
+  globalStatus.classList.add("hidden");
+  globalStatus.textContent = "";
+}
+function normalizeMobile(raw) { return String(raw || "").replace(/\D/g, ""); }
+function maskMobile(raw) {
+  const digits = normalizeMobile(raw);
+  return digits.length < 4 ? "****" : "******" + digits.slice(-4);
+}
+function formatSize(bytes) {
+  if (!Number.isFinite(bytes)) return "";
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+function formatDate(iso) {
+  try { return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
+  catch { return ""; }
+}
+function slugify(text) {
+  return text.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || ("subj-" + Date.now());
+}
+function getSubjectName(subjectId) {
+  const found = subjects.find((s) => s.id === subjectId);
+  return found ? found.name : "General";
+}
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// LocalStorage
+function loadLocalSubjects() {
+  try {
+    const raw = localStorage.getItem(SUBJECTS_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+  } catch {}
+  return [...DEFAULT_SUBJECTS];
+}
+function saveLocalSubjects(list) {
+  try { localStorage.setItem(SUBJECTS_STORAGE_KEY, JSON.stringify(list)); } catch {}
+}
+function loadLocalPapers() {
+  try {
+    const raw = localStorage.getItem(QP_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
+}
+function saveLocalPapers(list) {
+  localStorage.setItem(QP_STORAGE_KEY, JSON.stringify(list));
+}
+
+// Firebase Init
+async function initFirebase() {
+  if (!isFirebaseConfigured()) {
+    useCloudSync = false;
+    updateSyncIndicators(false);
+    return;
+  }
+  try {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    storage = getStorage(app);
+
+    await signInAnonymously(auth);
+    useCloudSync = true;
+    updateSyncIndicators(true);
+
+    onSnapshot(collection(db, "subjects"), (snap) => {
+      const remote = [];
+      snap.forEach((d) => remote.push({ id: d.id, ...d.data() }));
+      const merged = [...DEFAULT_SUBJECTS];
+      remote.forEach((rs) => {
+        if (!merged.some((m) => m.id === rs.id)) merged.push(rs);
+      });
+      subjects = merged;
+      saveLocalSubjects(subjects);
+      renderAll();
+    }, () => { useCloudSync = false; updateSyncIndicators(false); });
+
+    onSnapshot(collection(db, "question_papers"), (snap) => {
+      const remotePapers = [];
+      snap.forEach((d) => remotePapers.push({ id: d.id, ...d.data() }));
+      remotePapers.sort((a, b) => new Date(b.uploadedAt || 0) - new Date(a.uploadedAt || 0));
+      questionPapers = remotePapers;
+      try { saveLocalPapers(questionPapers); } catch {}
+      renderAll();
+    }, () => { useCloudSync = false; updateSyncIndicators(false); });
+  } catch (err) {
+    console.warn("Firebase init fallback to local preview:", err);
+    useCloudSync = false;
+    updateSyncIndicators(false);
+  }
+}
+
+window.addEventListener("storage", (e) => {
+  if (useCloudSync) return;
+  if (e.key === QP_STORAGE_KEY) { questionPapers = loadLocalPapers(); renderAll(); }
+  if (e.key === SUBJECTS_STORAGE_KEY) { subjects = loadLocalSubjects(); renderAll(); }
+});
+
+// Dropdowns
+function renderSubjectDropdowns() {
+  const prevStudentFilter = studentSubjectFilter.value || "ALL";
+  const prevAdminFilter = adminSubjectFilter.value || "ALL";
+  const prevQpSelect = qpSubjectSelect.value;
+
+  studentSubjectFilter.innerHTML = `<option value="ALL">All Syllabus Subjects</option>`;
+  adminSubjectFilter.innerHTML = `<option value="ALL">All Subjects</option>`;
+  qpSubjectSelect.innerHTML = "";
+
+  subjects.forEach((subj) => {
+    [studentSubjectFilter, adminSubjectFilter, qpSubjectSelect].forEach((sel) => {
+      const opt = document.createElement("option");
+      opt.value = subj.id;
+      opt.textContent = subj.name;
+      sel.appendChild(opt);
+    });
+  });
+
+  if ([...studentSubjectFilter.options].some((o) => o.value === prevStudentFilter)) studentSubjectFilter.value = prevStudentFilter;
+  if ([...adminSubjectFilter.options].some((o) => o.value === prevAdminFilter)) adminSubjectFilter.value = prevAdminFilter;
+  if (prevQpSelect && [...qpSubjectSelect.options].some((o) => o.value === prevQpSelect)) qpSubjectSelect.value = prevQpSelect;
+}
+
+// Student Portal (Compact Grid)
+function renderStudentPortal() {
+  const query = (studentSearchInput.value || "").trim().toLowerCase();
+  const filterSubj = studentSubjectFilter.value || "ALL";
+  studentSubjectsGrid.innerHTML = "";
+
+  const filtered = subjects.filter((subj) => {
+    if (filterSubj !== "ALL" && subj.id !== filterSubj) return false;
+    if (!query) return true;
+    const nameMatch = subj.name.toLowerCase().includes(query);
+    const paperMatch = questionPapers.some((p) =>
+      p.subjectId === subj.id && (
+        (p.title || "").toLowerCase().includes(query) ||
+        (p.tag || "").toLowerCase().includes(query) ||
+        (p.fileName || "").toLowerCase().includes(query)
+      )
+    );
+    return nameMatch || paperMatch;
+  });
+
+  if (filtered.length === 0) {
+    studentSubjectsGrid.innerHTML = `
+      <div class="glass-card col-span-full p-6 text-center">
+        <p class="text-xs text-slate-300">No subjects or question papers match your search.</p>
+      </div>`;
+    return;
+  }
+
+  filtered.forEach((subj) => {
+    const count = questionPapers.filter((p) => p.subjectId === subj.id).length;
+    const card = document.createElement("article");
+    card.className = "subject-card flex flex-col justify-between gap-3 p-4";
+    card.innerHTML = `
+      <div class="flex items-start gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#ebd39f]/35 bg-[#050d1d]/80 text-[#f5b93a]">
+          ${getSubjectIconSvg(subj.icon, "h-5 w-5")}
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 class="text-sm font-bold leading-snug text-white">${escapeHtml(subj.name)}</h2>
+          <span class="mt-1 inline-block rounded-full border border-[#7dd3fc]/30 bg-[#38bdf8]/10 px-2 py-0.5 text-[10.5px] font-semibold text-[#7dd3fc]">
+            ${count} ${count === 1 ? "Paper" : "Papers"}
+          </span>
+        </div>
+      </div>
+      <button type="button" class="btn-amber w-full px-3 py-2 text-xs" data-open-subject="${subj.id}">
+        View Papers
+      </button>
+    `;
+    card.querySelector("[data-open-subject]").addEventListener("click", () => openSubjectModal(subj));
+    studentSubjectsGrid.appendChild(card);
+  });
+}
+
+function openSubjectModal(subj) {
+  subjectModalIcon.innerHTML = getSubjectIconSvg(subj.icon, "h-5 w-5");
+  subjectModalTitle.textContent = subj.name;
+  const papers = questionPapers.filter((p) => p.subjectId === subj.id);
+  subjectModalCount.textContent = `${papers.length} ${papers.length === 1 ? "paper" : "papers"} (Read-Only)`;
+  subjectModalList.innerHTML = "";
+
+  if (papers.length === 0) {
+    subjectModalList.innerHTML = `
+      <div class="rounded-lg border border-dashed border-slate-200/20 p-6 text-center">
+        <p class="text-xs font-medium text-slate-300">No question papers uploaded for ${escapeHtml(subj.name)} yet.</p>
+      </div>`;
+  } else {
+    papers.forEach((paper) => {
+      const row = document.createElement("div");
+      row.className = "flex flex-col justify-between gap-2 rounded-lg border border-slate-200/15 bg-[#0b1932]/75 p-3 sm:flex-row sm:items-center";
+      const tagHtml = paper.tag ? `<span class="ml-1.5 inline-block rounded border border-[#ebd39f]/35 bg-[#d4af37]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#ebd39f]">${escapeHtml(paper.tag)}</span>` : "";
+      row.innerHTML = `
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-bold text-white">${escapeHtml(paper.title)}${tagHtml}</div>
+          <div class="mt-0.5 text-[10.5px] text-slate-400">
+            ${escapeHtml(paper.fileName || "file")} &bull; ${formatSize(paper.size)} &bull; ${formatDate(paper.uploadedAt)}
+          </div>
+        </div>
+        <button type="button" class="btn-amber shrink-0 px-3 py-1.5 text-[11px]">Open</button>
+      `;
+      row.querySelector("button").addEventListener("click", () => openReadOnlyPreview(paper));
+      subjectModalList.appendChild(row);
+    });
+  }
+  subjectPapersModal.classList.remove("hidden");
+}
+
+subjectModalClose.addEventListener("click", () => subjectPapersModal.classList.add("hidden"));
+subjectPapersModal.addEventListener("click", (e) => { if (e.target === subjectPapersModal) subjectPapersModal.classList.add("hidden"); });
+studentSearchInput.addEventListener("input", () => renderStudentPortal());
+studentSubjectFilter.addEventListener("change", () => renderStudentPortal());
+
+// Read-Only Preview Modal
+function openReadOnlyPreview(paper) {
+  const fileUrl = paper.fileUrl || paper.dataUrl || "";
+  qpModalTitle.textContent = paper.title + (paper.tag ? ` (${paper.tag})` : "");
+  qpModalMeta.textContent = `${getSubjectName(paper.subjectId)} • ${paper.fileName || "file"} • ${formatSize(paper.size)}`;
+  qpModalBody.innerHTML = "";
+
+  if (paper.mimeType && paper.mimeType.startsWith("image/")) {
+    const img = document.createElement("img");
+    img.src = fileUrl;
+    img.alt = paper.title;
+    qpModalBody.appendChild(img);
+  } else if (paper.mimeType === "application/pdf") {
+    const iframe = document.createElement("iframe");
+    iframe.src = fileUrl + (fileUrl.startsWith("data:") ? "#toolbar=1&navpanes=0" : "");
+    iframe.title = paper.title;
+    qpModalBody.appendChild(iframe);
+  } else if (paper.mimeType && paper.mimeType.startsWith("text/") && fileUrl.startsWith("data:")) {
+    const pre = document.createElement("pre");
+    try { pre.textContent = atob(fileUrl.split(",")[1] || ""); }
+    catch { pre.textContent = "Preview unavailable for this text file."; }
+    qpModalBody.appendChild(pre);
+  } else {
+    const wrap = document.createElement("div");
+    wrap.className = "p-5 text-center";
+    wrap.innerHTML = `
+      <p class="text-xs text-slate-300">Inline preview unavailable for <strong>${escapeHtml(paper.fileName || "this file")}</strong>.</p>
+      <a href="${fileUrl}" target="_blank" rel="noopener noreferrer" download="${escapeHtml(paper.fileName || "question-paper")}" class="btn-amber mt-3 inline-block px-4 py-2 text-xs">
+        Download Read-Only Copy
+      </a>`;
+    qpModalBody.appendChild(wrap);
+  }
+  qpModal.classList.remove("hidden");
+}
+qpModalClose.addEventListener("click", () => { qpModal.classList.add("hidden"); qpModalBody.innerHTML = ""; });
+qpModal.addEventListener("click", (e) => { if (e.target === qpModal) { qpModal.classList.add("hidden"); qpModalBody.innerHTML = ""; } });
+
+// Admin Auth
+function getAdminRecord() {
+  try { const raw = localStorage.getItem(AUTH_STORAGE_KEY); return raw ? JSON.parse(raw) : null; }
+  catch { return null; }
+}
+function saveAdminRecord(record) { localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(record)); }
+
+async function sha256Hex(text) {
+  const hashBuffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function generateSaltHex() {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function setOtpStep2Required(isRequired) {
+  resetOtpInput.required = isRequired;
+  resetNewPwInput.required = isRequired;
+  resetConfirmPwInput.required = isRequired;
+}
+function clearResendCooldown() {
+  if (resendTimer) { clearInterval(resendTimer); resendTimer = null; }
+  sendOtpBtn.disabled = false; sendOtpBtn.textContent = "Send 6-Digit Verification OTP";
+  resendOtpBtn.disabled = false; resendOtpBtn.textContent = "Resend OTP";
+}
+function startResendCooldown(seconds) {
+  clearResendCooldown();
+  let remaining = seconds;
+  sendOtpBtn.disabled = true; resendOtpBtn.disabled = true;
+  sendOtpBtn.textContent = `Send OTP (${remaining}s)`; resendOtpBtn.textContent = `Resend OTP (${remaining}s)`;
+  resendTimer = setInterval(() => {
+    remaining -= 1;
+    if (remaining <= 0) clearResendCooldown();
+    else {
+      sendOtpBtn.textContent = `Send OTP (${remaining}s)`;
+      resendOtpBtn.textContent = `Resend OTP (${remaining}s)`;
+    }
+  }, 1000);
+}
+function switchTab(tabName) {
+  clearStatus();
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    const isMatch = btn.dataset.tab === tabName;
+    btn.classList.toggle("active", isMatch);
+    btn.setAttribute("aria-selected", String(isMatch));
+  });
+  document.querySelectorAll(".panel").forEach((panel) => {
+    const isMatch = panel.id === "tab-" + tabName;
+    panel.classList.toggle("hidden", !isMatch);
+    panel.classList.toggle("block", isMatch);
+  });
+  refreshSetupLockUI();
+}
+function refreshSetupLockUI() {
+  const record = getAdminRecord();
+  if (record) {
+    setupLockedBanner.classList.remove("hidden");
+    lockedMobileDisplay.textContent = maskMobile(record.mobile);
+    setupForm.classList.add("hidden");
+  } else {
+    setupLockedBanner.classList.add("hidden");
+    setupForm.classList.remove("hidden");
+  }
+}
+
+document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+document.getElementById("goto-reset-btn").addEventListener("click", () => switchTab("reset"));
+document.querySelectorAll(".toggle-pw").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const input = document.getElementById(btn.dataset.target);
+    if (!input) return;
+    const isPw = input.type === "password";
+    input.type = isPw ? "text" : "password";
+    btn.textContent = isPw ? "Hide" : "Show";
+  });
+});
+
+setupForm.addEventListener("submit", async (e) => {
+  e.preventDefault(); clearStatus();
+  if (getAdminRecord()) { showStatus("Single-admin lock is already active.", "error"); refreshSetupLockUI(); return; }
+  const username = document.getElementById("setup-username").value.trim();
+  const mobile = normalizeMobile(document.getElementById("setup-mobile").value);
+  const password = document.getElementById("setup-password").value;
+  const confirm = document.getElementById("setup-confirm").value;
+  if (username.length < 3) { showStatus("Admin username must be at least 3 characters.", "error"); return; }
+  if (mobile.length < 10) { showStatus("Enter a valid mobile number (at least 10 digits).", "error"); return; }
+  if (password.length < 6) { showStatus("Password must be at least 6 characters.", "error"); return; }
+  if (password !== confirm) { showStatus("Passwords do not match.", "error"); return; }
+
+  const salt = generateSaltHex();
+  const passwordHash = await sha256Hex(salt + ":" + password);
+  saveAdminRecord({ username, mobile, salt, passwordHash, createdAt: new Date().toISOString() });
+  setupForm.reset();
+  refreshSetupLockUI();
+  switchTab("login");
+  showStatus("Single admin account registered and locked to " + maskMobile(mobile) + ".", "success");
+});
+
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault(); clearStatus();
+  const record = getAdminRecord();
+  if (!record) { showStatus("No admin account found. Register in Setup first.", "warning"); return; }
+  const username = document.getElementById("login-username").value.trim();
+  const password = document.getElementById("login-password").value;
+  const computedHash = await sha256Hex(record.salt + ":" + password);
+  if (username !== record.username || computedHash !== record.passwordHash) {
+    showStatus("Invalid admin username or password.", "error"); return;
+  }
+  isAdminAuthenticated = true;
+  document.getElementById("login-form").reset();
+  activeAdminName.textContent = record.username;
+  authShell.classList.add("hidden");
+  unlockedView.classList.remove("hidden");
+  unlockedView.classList.add("flex");
+  renderAdminManager();
+  showStatus("Authentication successful.", "success");
+});
+
+function issueOtp() {
+  if (resendTimer) return;
+  const record = getAdminRecord();
+  if (!record) { showStatus("No admin account is registered yet.", "warning"); return; }
+  const enteredMobile = normalizeMobile(resetMobileInput.value);
+  if (!enteredMobile || enteredMobile !== record.mobile) { showStatus("Mobile number does not match the registered admin account.", "error"); return; }
+  const arr = new Uint32Array(1);
+  crypto.getRandomValues(arr);
+  pendingOtp = String(100000 + (arr[0] % 900000));
+  otpExpiresAt = Date.now() + OTP_TTL_MS;
+  otpStep2.classList.remove("hidden"); otpStep2.classList.add("flex");
+  setOtpStep2Required(true);
+  otpDemoBox.textContent = `Shraddhaai.org: Your 6-digit verification OTP is ${pendingOtp} — expires in 5 minutes. (local preview only)`;
+  otpDemoBox.classList.remove("hidden");
+  showStatus("6-digit verification OTP generated for " + maskMobile(record.mobile) + ".", "success");
+  startResendCooldown(OTP_COOLDOWN_SEC);
+}
+sendOtpBtn.addEventListener("click", issueOtp);
+resendOtpBtn.addEventListener("click", issueOtp);
+
+resetForm.addEventListener("submit", async (e) => {
+  e.preventDefault(); clearStatus();
+  if (otpStep2.classList.contains("hidden")) { issueOtp(); return; }
+  const record = getAdminRecord();
+  if (!record) { showStatus("No admin account is registered.", "error"); return; }
+  if (!pendingOtp || Date.now() > otpExpiresAt) { showStatus("OTP is missing or expired.", "error"); return; }
+  const enteredOtp = resetOtpInput.value.trim();
+  const newPassword = resetNewPwInput.value;
+  const confirmPassword = resetConfirmPwInput.value;
+  if (enteredOtp !== pendingOtp) { showStatus("Invalid 6-digit OTP.", "error"); return; }
+  if (newPassword.length < 6) { showStatus("New password must be at least 6 characters.", "error"); return; }
+  if (newPassword !== confirmPassword) { showStatus("New passwords do not match.", "error"); return; }
+
+  const newSalt = generateSaltHex();
+  record.salt = newSalt;
+  record.passwordHash = await sha256Hex(newSalt + ":" + newPassword);
+  record.updatedAt = new Date().toISOString();
+  saveAdminRecord(record);
+  pendingOtp = null; otpExpiresAt = 0; clearResendCooldown();
+  otpStep2.classList.add("hidden"); otpStep2.classList.remove("flex");
+  setOtpStep2Required(false); otpDemoBox.classList.add("hidden");
+  resetForm.reset();
+  switchTab("login");
+  showStatus("Password updated successfully. You can now log in.", "success");
+});
+
+// Admin Manager
+toggleCustomSubjectBtn.addEventListener("click", () => {
+  customSubjectBox.classList.toggle("hidden");
+  customSubjectBox.classList.toggle("flex");
+});
+
+addCustomSubjectBtn.addEventListener("click", async () => {
+  if (!isAdminAuthenticated) return;
+  const name = customSubjectInput.value.trim();
+  if (!name) return;
+  const id = slugify(name);
+  if (subjects.some((s) => s.id === id)) { showStatus("This subject already exists.", "warning"); return; }
+
+  subjects.push({ id, name, icon: "book" });
+  saveLocalSubjects(subjects);
+  if (useCloudSync && db) {
+    try { await setDoc(doc(db, "subjects", id), { name, icon: "book" }); } catch {}
+  }
+  customSubjectInput.value = "";
+  customSubjectBox.classList.add("hidden"); customSubjectBox.classList.remove("flex");
+  renderAll();
+  qpSubjectSelect.value = id;
+  showStatus(`Added custom subject "${name}".`, "success");
+});
+
+qpUploadForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!isAdminAuthenticated) { showStatus("Admin login required.", "error"); return; }
+  const subjectId = qpSubjectSelect.value;
+  const title = qpTitleInput.value.trim();
+  const tag = qpTagInput.value.trim();
+  const file = qpFileInput.files && qpFileInput.files[0];
+  if (!subjectId || !title || !file) { showStatus("Select a subject, enter a title, and pick a file.", "error"); return; }
+
+  const id = "qp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+  qpUploadBtn.disabled = true;
+  qpUploadBtn.textContent = "Uploading...";
+
+  try {
+    if (useCloudSync && db && storage) {
+      const path = `question_papers/${id}_${file.name}`;
+      const fileRef = storageRef(storage, path);
+      await uploadBytes(fileRef, file);
+      const fileUrl = await getDownloadURL(fileRef);
+      const paperDoc = {
+        id, subjectId, title, tag,
+        fileName: file.name,
+        mimeType: file.type || "application/octet-stream",
+        size: file.size,
+        storagePath: path,
+        fileUrl,
+        uploadedAt: new Date().toISOString()
+      };
+      await setDoc(doc(db, "question_papers", id), paperDoc);
+      qpUploadForm.reset();
+      showStatus(`Published "${title}" live to Firebase!`, "success");
+    } else {
+      if (file.size > 2 * 1024 * 1024) {
+        showStatus("Local Preview Mode supports files up to 2 MB.", "error");
+        return;
+      }
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      questionPapers.unshift({
+        id, subjectId, title, tag,
+        fileName: file.name,
+        mimeType: file.type || "application/octet-stream",
+        size: file.size,
+        dataUrl,
+        uploadedAt: new Date().toISOString()
+      });
+      saveLocalPapers(questionPapers);
+      qpUploadForm.reset();
+      renderAll();
+      showStatus(`Published "${title}" in Local Preview Mode.`, "success");
+    }
+  } catch (err) {
+    showStatus("Upload failed: " + (err?.message || "Please check storage quota/rules."), "error");
+  } finally {
+    qpUploadBtn.disabled = false;
+    qpUploadBtn.textContent = "Upload & Publish to Question Papers";
+  }
+});
+
+adminSubjectFilter.addEventListener("change", () => renderAdminManager());
+
+function renderAdminManager() {
+  const filterSubj = adminSubjectFilter.value || "ALL";
+  const filtered = questionPapers.filter((p) => filterSubj === "ALL" || p.subjectId === filterSubj);
+  adminQpCount.textContent = `${questionPapers.length} ${questionPapers.length === 1 ? "file" : "files"}`;
+  adminQpList.innerHTML = "";
+
+  if (filtered.length === 0) {
+    adminQpList.innerHTML = `<div class="rounded-lg border border-dashed border-slate-200/15 p-4 text-center text-xs text-slate-400">No question papers uploaded yet.</div>`;
+    return;
+  }
+
+  filtered.forEach((paper) => {
+    const item = document.createElement("div");
+    item.className = "flex flex-col justify-between gap-2 rounded-lg border border-slate-200/15 bg-[#0b1932]/75 p-2.5 sm:flex-row sm:items-center";
+    const tagBadge = paper.tag ? ` &bull; <span class="text-[#7dd3fc]">${escapeHtml(paper.tag)}</span>` : "";
+    item.innerHTML = `
+      <div class="min-w-0 flex-1">
+        <div class="truncate text-xs font-bold text-white">${escapeHtml(paper.title)}</div>
+        <div class="text-[10.5px] text-slate-400">
+          <span class="text-[#ebd39f]">${escapeHtml(getSubjectName(paper.subjectId))}</span>${tagBadge} &bull; ${formatSize(paper.size)}
+        </div>
+      </div>
+      <div class="flex shrink-0 items-center gap-1">
+        <button type="button" class="btn-chip" data-act="view">View</button>
+        <button type="button" class="btn-chip btn-chip-gold" data-act="edit">Edit</button>
+        <button type="button" class="btn-chip btn-chip-danger" data-act="delete">Delete</button>
+      </div>
+    `;
+    item.querySelector('[data-act="view"]').addEventListener("click", () => openReadOnlyPreview(paper));
+    item.querySelector('[data-act="edit"]').addEventListener("click", () => {
+      if (!isAdminAuthenticated) return;
+      editingPaperId = paper.id;
+      editTitleInput.value = paper.title;
+      editTitleModal.classList.remove("hidden");
+    });
+    item.querySelector('[data-act="delete"]').addEventListener("click", async () => {
+      if (!isAdminAuthenticated) return;
+      if (useCloudSync && db) {
+        try {
+          await deleteDoc(doc(db, "question_papers", paper.id));
+          if (paper.storagePath && storage) {
+            await deleteObject(storageRef(storage, paper.storagePath)).catch(() => {});
+          }
+          showStatus("Deleted from Firebase.", "info");
+        } catch {
+          showStatus("Failed to delete from Firebase.", "error");
+        }
+      } else {
+        questionPapers = questionPapers.filter((p) => p.id !== paper.id);
+        saveLocalPapers(questionPapers);
+        renderAll();
+        showStatus("Deleted in Local Preview Mode.", "info");
+      }
+    });
+    adminQpList.appendChild(item);
+  });
+}
+
+editTitleCancel.addEventListener("click", () => { editingPaperId = null; editTitleModal.classList.add("hidden"); });
+editTitleForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!isAdminAuthenticated || !editingPaperId) return;
+  const newTitle = editTitleInput.value.trim();
+  if (!newTitle) return;
+
+  let updated = null;
+  questionPapers = questionPapers.map((p) => {
+    if (p.id === editingPaperId) { updated = { ...p, title: newTitle }; return updated; }
+    return p;
+  });
+  if (useCloudSync && db && updated) {
+    try { await setDoc(doc(db, "question_papers", updated.id), updated); } catch {}
+  } else {
+    saveLocalPapers(questionPapers);
+    renderAll();
+  }
+  editingPaperId = null;
+  editTitleModal.classList.add("hidden");
+  showStatus("Title updated.", "success");
+});
+
+// Music Player
+const audioEl = document.getElementById("audio-element");
+const playPauseBtn = document.getElementById("play-pause-btn");
+const stopTrackBtn = document.getElementById("stop-track-btn");
+const prevTrackBtn = document.getElementById("prev-track-btn");
+const nextTrackBtn = document.getElementById("next-track-btn");
+const seekBar = document.getElementById("seek-bar");
+const volumeBar = document.getElementById("volume-bar");
+const currentTimeEl = document.getElementById("current-time");
+const totalDurationEl = document.getElementById("total-duration");
+const trackTitleEl = document.getElementById("track-title");
+const playerStatusEl = document.getElementById("player-status");
+const audioFileInput = document.getElementById("audio-file-input");
+
+let playlist = [];
+let currentTrackIndex = -1;
+audioEl.volume = parseFloat(volumeBar.value);
+
+function formatTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+  return Math.floor(sec / 60) + ":" + String(Math.floor(sec % 60)).padStart(2, "0");
+}
+function loadTrack(index) {
+  if (playlist.length === 0) return;
+  currentTrackIndex = (index + playlist.length) % playlist.length;
+  audioEl.src = playlist[currentTrackIndex].url;
+  trackTitleEl.textContent = (currentTrackIndex + 1) + ". " + playlist[currentTrackIndex].name;
+  playerStatusEl.textContent = "Ready";
+  seekBar.value = 0; currentTimeEl.textContent = "0:00"; totalDurationEl.textContent = "0:00";
+}
+function togglePlayPause() {
+  if (playlist.length === 0) { audioFileInput.click(); return; }
+  if (!audioEl.src) loadTrack(0);
+  if (audioEl.paused) {
+    audioEl.play().then(() => { playPauseBtn.textContent = "Pause"; playerStatusEl.textContent = "Playing"; })
+      .catch(() => { playerStatusEl.textContent = "Blocked"; });
+  } else {
+    audioEl.pause(); playPauseBtn.textContent = "Play"; playerStatusEl.textContent = "Paused";
+  }
+}
+function stopAudio() {
+  audioEl.pause(); audioEl.currentTime = 0;
+  playPauseBtn.textContent = "Play";
+  playerStatusEl.textContent = playlist.length > 0 ? "Stopped" : "No audio";
+  seekBar.value = 0; currentTimeEl.textContent = "0:00";
+}
+
+audioFileInput.addEventListener("change", (e) => {
+  const files = Array.from(e.target.files || []);
+  if (files.length === 0) return;
+  files.forEach((f) => playlist.push({ name: f.name, url: URL.createObjectURL(f) }));
+  if (currentTrackIndex === -1) loadTrack(0);
+  else playerStatusEl.textContent = playlist.length + " track(s)";
+});
+playPauseBtn.addEventListener("click", togglePlayPause);
+stopTrackBtn.addEventListener("click", stopAudio);
+prevTrackBtn.addEventListener("click", () => {
+  if (playlist.length === 0) return;
+  loadTrack(currentTrackIndex - 1);
+  audioEl.play().then(() => { playPauseBtn.textContent = "Pause"; playerStatusEl.textContent = "Playing"; }).catch(() => {});
+});
+nextTrackBtn.addEventListener("click", () => {
+  if (playlist.length === 0) return;
+  loadTrack(currentTrackIndex + 1);
+  audioEl.play().then(() => { playPauseBtn.textContent = "Pause"; playerStatusEl.textContent = "Playing"; }).catch(() => {});
+});
+audioEl.addEventListener("loadedmetadata", () => { totalDurationEl.textContent = formatTime(audioEl.duration); });
+audioEl.addEventListener("timeupdate", () => {
+  if (!Number.isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+  seekBar.value = String((audioEl.currentTime / audioEl.duration) * 100);
+  currentTimeEl.textContent = formatTime(audioEl.currentTime);
+});
+audioEl.addEventListener("ended", () => {
+  if (playlist.length > 1) { loadTrack(currentTrackIndex + 1); audioEl.play().catch(() => {}); }
+  else { playPauseBtn.textContent = "Play"; playerStatusEl.textContent = "Finished"; }
+});
+seekBar.addEventListener("input", () => {
+  if (!Number.isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+  audioEl.currentTime = (parseFloat(seekBar.value) / 100) * audioEl.duration;
+});
+volumeBar.addEventListener("input", () => { audioEl.volume = parseFloat(volumeBar.value); });
+
+document.getElementById("logout-btn").addEventListener("click", () => {
+  isAdminAuthenticated = false;
+  stopAudio();
+  unlockedView.classList.add("hidden"); unlockedView.classList.remove("flex");
+  authShell.classList.remove("hidden");
+  clearStatus(); switchTab("login"); renderAll();
+});
+
+function renderAll() {
+  homeSubjectCount.textContent = String(subjects.length);
+  homePaperCount.textContent = String(questionPapers.length);
+  renderSubjectDropdowns();
+  renderStudentPortal();
+  renderAdminManager();
+}
+
+// Boot
+subjects = loadLocalSubjects();
+questionPapers = loadLocalPapers();
+setOtpStep2Required(false);
+refreshSetupLockUI();
+renderAll();
+initFirebase();
+</script>
+</body>
+</html>
